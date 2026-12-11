@@ -6,6 +6,21 @@ All notable changes to `phil/doctrine-behaviours` will be documented in this fil
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-11
+
+### Changed
+
+- A sealed field of a version names its algorithm (DM-1, cryptographic agility): `VersionCipher` gains
+  `algorithm(): string`, which `Versions` writes beside the value as `{"@sealed": "…", "@algorithm": "…"}` and binds
+  into its context, now `phil_record_version.v2|<algorithm>|<table>|<identifier>|<number>|<field>`, so that the name
+  cannot be swapped. `Versions` takes the ciphers of earlier algorithms as `formerCiphers`, which open and never seal;
+  a name no cipher given carries is refused with `InvalidVersionedState`, as is a name outside 1 to 64 lowercase
+  letters, digits, `.`, `_` and `-`, or a name two ciphers share. A value sealed before, without a name, still opens
+  under its former context, with the first cipher that opens it. A `VersionCipher` of the application adds
+  `algorithm()`; a version sealed now does not open with an earlier release. See [Upgrading](doc/upgrading.md).
+- The alias of the `main` branch is `0.4.x-dev`, the minor version these changes open, so that the packages that
+  require 0.4 install beside the main branch.
+
 ## 0.3.2-alpha - 2026-12-08
 
 ### Security
