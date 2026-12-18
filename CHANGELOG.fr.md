@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=3024516c4d6de77edd73705c9cfe78ba3e0c4513a8e6089de99659d0c231c864 -->
+<!-- phil-dev source-sha256=20a3d431c061139c293845accdb145a79c6afe05eedc1472e01f070973e32325 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,14 @@
 Tous les changements notables de `phil/doctrine-behaviours` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.1-alpha - 2026-12-18
+
+### Sécurité
+
+- Refuse `symfony/workflow` avant la 8.2.2 quand il est installé : le paquet s'en sert à l'exécution quand l'application
+  l'a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont
+  plus acceptées. Les avis corrigés : `symfony/workflow` `CVE-2026-151742`.
 
 ## 0.4.0-alpha - 2026-12-11
 
